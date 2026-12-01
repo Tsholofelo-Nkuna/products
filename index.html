@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nkuna Solutions | Business Automation & Digital Transformation</title>
+
+<style>
+:root{
+    --primary:#0284c7;
+    --primary-dark:#0369a1;
+    --secondary:#10b981;
+    --secondary-dark:#059669;
+
+    --bg:#ffffff;
+    --light:#f8fafc;
+    --light-blue:#f0f9ff;
+
+    --text:#1e293b;
+    --text-light:#64748b;
+
+    --border:#e2e8f0;
+
+    --radius:16px;
+    --shadow:0 10px 30px rgba(0,0,0,0.08);
+
+    --max-width:1200px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#fff;
+    color:var(--text);
+    line-height:1.6;
+}
+
+.container{
+    width:90%;
+    max-width:var(--max-width);
+    margin:auto;
+}
+
+section{
+    padding:32px 0;
+}
+
+h1,h2,h3{
+    line-height:1.2;
+}
+
+p{
+    color:var(--text-light);
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 28px;
+    border-radius:10px;
+    font-weight:bold;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:var(--secondary);
+    color:white;
+}
+
+.btn-primary:hover{
+    background:var(--secondary-dark);
+}
+
+.btn-outline{
+    border:1px solid var(--border);
+    color:var(--text);
+}
+
+.btn-outline:hover{
+    background:var(--light);
+}
+
+/* HEADER */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:white;
+    border-bottom:1px solid var(--border);
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:80px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+}
+
+.logo-icon{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:var(--primary);
+    color:white;
+    font-weight:bold;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.logo-text{
+    font-size:1.2rem;
+    font-weight:bold;
+    color:var(--text);
+}
+
+.logo-text span{
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:600;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+.menu-btn{
+    display:none;
+    background:none;
+    border:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.mobile-menu{
+    display:none;
+    padding:20px;
+    border-top:1px solid var(--border);
+}
+
+.mobile-menu a{
+    display:block;
+    padding:10px 0;
+    text-decoration:none;
+    color:var(--text);
+}
+
+/* HERO */
+
+.hero{
+    background:linear-gradient(
+        to bottom,
+        var(--light-blue),
+        white
+    );
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:60px;
+    align-items:center;
+}
+
+.badge{
+    display:inline-block;
+    background:#d1fae5;
+    color:#065f46;
+    padding:10px 18px;
+    border-radius:100px;
+    font-size:.8rem;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:3.2rem;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+.hero p{
+    margin-bottom:30px;
+    font-size:1.1rem;
+}
+
+.hero-actions{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.dashboard{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:var(--shadow);
+}
+
+.metric{
+    background:var(--light);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:15px;
+}
+
+.metric h3{
+    color:var(--primary);
+}
+
+/* SECTION HEADER */
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:2.4rem;
+    margin-bottom:10px;
+}
+
+/* ABOUT */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+}
+
+/* VALUES */
+
+.values-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:var(--radius);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+/* SERVICES */
+
+.services{
+    background:var(--light);
+}
+
+.values{
+    background:var(--light-blue);
+}
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+/* CONTACT */
+
+.contact-box{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    padding:50px;
+    border-radius:var(--radius);
+    background:var(--light-blue);
+}
+
+.contact-box h2{
+    margin-bottom:15px;
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--text);
+    color:white;
+    text-align:center;
+    padding:30px 20px;
+}
+
+footer p{
+    color:rgba(255,255,255,.7);
+}
+
+/* PRODUCTS */
+
+.products-grid{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.product-card{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+    align-items:center;
+
+    background:white;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px;
+
+    box-shadow:var(--shadow);
+}
+
+.product-content{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.product-content h3{
+    color:var(--primary);
+}
+
+.product-features{
+    list-style:none;
+}
+
+.product-features li{
+    padding:4px 0;
+}
+
+.product-actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.product-actions .btn{
+    min-width:140px;
+    text-align:center;
+}
+
+.product-video{
+    position:relative;
+    width:100%;
+    overflow:hidden;
+    border-radius:12px;
+}
+
+.product-video iframe{
+    width:100%;
+    aspect-ratio:16/9;
+    height:auto;
+    display:block;
+    border:none;
+}
+
+.product-badge{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:999px;
+    background:#dbeafe;
+    color:#1e40af;
+    font-size:.8rem;
+    font-weight:bold;
+    margin-bottom:12px;
+    text-align:center;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .hero-grid,
+    .about-grid,
+    .values-grid,
+    .services-grid,
+    .products-card{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:2.4rem;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+}
+
+@media(max-width:768px){
+
+    .product-card{
+        grid-template-columns:1fr;
+        gap:20px;
+        padding:16px;
+    }
+
+    .product-video{
+        order:-1;
+    }
+
+    .product-content h3{
+        font-size:1.4rem;
+    }
+
+    .product-content p{
+        font-size:0.95rem;
+    }
+
+    .product-actions{
+        flex-direction:column;
+    }
+
+    .product-actions .btn{
+        width:100%;
+    }
+
+    .product-features li{
+        font-size:0.95rem;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">N</div>
+            <div class="logo-text">
+                kuna<span>solutions</span>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#about">About</a>
+            <a href="#values">Values</a>
+            <a href="#services">Services</a>
+            <a href="#products">Products</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a  onclick="toggleMenu()" href="#about">About</a>
+        <a  onclick="toggleMenu()" href="#values">Values</a>
+        <a  onclick="toggleMenu()" href="#services">Services</a>
+        <a  onclick="toggleMenu()" href="#products">Products</a>
+        <a  onclick="toggleMenu()" href="#contact">Contact</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div>
+
+            <div class="badge">
+                Digital Innovation & Automation
+            </div>
+
+            <h1>
+                Transforming Businesses with
+                <span>Innovative IT Solutions</span>
+            </h1>
+
+            <p>
+                Bakgatla Solutions empowers organisations through automation,
+                digital transformation and business process optimisation.
+                We help businesses reduce manual effort, improve efficiency
+                and build resilient technology ecosystems for sustainable growth.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#contact" class="btn btn-primary">
+                    Get Started
+                </a>
+
+                <a href="#services" class="btn btn-outline">
+                    Explore Services
+                </a>
+            </div>
+
+        </div>
+
+        <div class="dashboard">
+
+            <div class="metric">
+                <h3>Automated Workflows</h3>
+                <p>RPA & Process Optimisation</p>
+            </div>
+
+            <div class="metric">
+                <h3>65% Reduction</h3>
+                <p>Manual effort and repetitive processing</p>
+            </div>
+
+            <div class="metric">
+                <h3>99.9% Reliability</h3>
+                <p>Resilient systems and dependable operations</p>
+            </div>
+
+            <div class="metric">
+                <h3>84% Efficiency Gain</h3>
+                <p>Improved business processes through automation</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container dashboard">
+
+        <div class="section-title" >
+            <h2 id="about" >About Us</h2>
+            <p>Driving innovation through technology and process excellence.</p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="metric">
+                <h3>Who We Are</h3>
+                <p>
+                    Bakgatla Solutions is a technology and automation company
+                    focused on helping organisations modernise operations and
+                    unlock new efficiencies through digital transformation.
+                </p>
+            </div>
+
+            <div class="metric">
+                <h3>What We Do</h3>
+                <p>
+                    We combine business analysis, process optimisation,
+                    workflow automation and modern software solutions to
+                    create measurable outcomes for our clients.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section  class="values">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2 id="values" >Our Values</h2>
+            <p>The principles that guide our delivery and client partnerships.</p>
+        </div>
+
+        <div class="values-grid">
+
+            <div class="card">
+                <h3>Innovation</h3>
+                <p>
+                    Leveraging modern technologies to solve complex business
+                    challenges.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Efficiency</h3>
+                <p>
+                    Streamlining operations and eliminating manual,
+                    repetitive processes.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Reliability</h3>
+                <p>
+                    Delivering resilient solutions that organisations can
+                    trust every day.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="services">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2 id="services">Services</h2>
+            <p>Technology solutions designed to accelerate business growth.</p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="card">
+                <h3>Business Process Automation</h3>
+                <p>
+                    Automate workflows and repetitive tasks to improve
+                    productivity and operational efficiency.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Digital Transformation</h3>
+                <p>
+                    Modernise systems, optimise processes and enable
+                    data-driven decision-making.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Custom Software Development</h3>
+                <p>
+                    Design and build web and enterprise solutions tailored
+                    to organisational needs.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Technology Consulting</h3>
+                <p>
+                    Strategic guidance to help businesses maximise value from
+                    their technology investments.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section  class="products">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2 id="products">Our Products</h2>
+            <p>
+                Explore our innovative software solutions designed to
+                modernise business operations through automation,
+                intelligence and digital transformation.
+            </p>
+        </div>
+
+        <div class="products-grid">
+
+            <!-- PRODUCT 1 -->
+
+            <div class="product-card">
+
+                <div class="product-content">
+
+                    <span class="product-badge">
+                        Featured Product
+                    </span>
+
+                    <h3>
+                        IzyBill
+                    </h3>
+
+                    <p>
+                        IzyBill is a comprehensive billing solution that simplifies invoicing,
+                        customer administration and payment tracking.
+                    </p>
+
+                    <ul class="product-features">
+                        <li>✓ Automated Invoicing</li>
+                        <li>✓ Customer Management</li>
+                        <li>✓ Payment Tracking</li>
+                       
+                    </ul>
+
+                    <div class="product-actions">
+
+                        <a href="https://izybill-dev.bakgatlasolutions.com/Accounts/Register"
+                           class="btn btn-primary">
+                           Register
+                        </a>
+
+                        <a href="https://izybill-dev.bakgatlasolutions.com/"
+                           class="btn btn-outline">
+                           Login
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="product-video">
+
+                        <iframe 
+        width="560" 
+        height="315" 
+        src="https://youtube.com/embed/TBujkj0y_2c" 
+        title="IzyBill Demo" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+        referrerpolicy="strict-origin-when-cross-origin" 
+        allowfullscreen>
+    </iframe>
+
+                </div>
+
+            </div>
+
+             <div class="product-card">
+
+                <div class="product-content">
+
+                    <span class="product-badge">
+                        Featured Product
+                    </span>
+
+                    <h3>
+                        AudioTrans
+                    </h3>
+
+                    <p>
+                       Audio transcriber for Windows. 
+                    </p>
+
+                    <ul class="product-features">
+                        <li>✓ 100% offline audio to text transcription</li>
+                        <li>✓ Complete data privacy with zero cloud uploads</li>
+                        <li>✓ Built-in audio player with progress tracking</li>
+                        <li>✓ Side-by-side transcript and draft editor</li>
+                        <li>✓ Supports MP3, WAV, M4A, AAC, FLAC, OGG and WMA files</li>
+                        <li>✓ No subscriptions, accounts, or API keys required</li>
+                      </ul>
+
+                    <div class="product-actions">
+
+                        <a href="https://apps.microsoft.com/detail/9PPMH1X9GF3V?hl=en-us&gl=ZA&ocid=pdpshare"
+                           class="btn btn-primary">
+                           Get from Microsoft Store
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="product-video">
+
+                    <img style="max-width:512px;height: auto;width:100%"
+                        src="/AudioTranscr.png"
+                        title="ProcessFlow Demo"
+                    />
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="contact-box">
+
+            <h2>Ready to Transform Your Business?</h2>
+
+            <p>
+                Let's discuss how automation and digital innovation can help
+                your organisation improve efficiency, reduce costs and
+                accelerate growth.
+            </p>
+
+            <br>
+
+            <a href="mailto:tgnkuna768@gmail.com"
+               class="btn btn-primary">
+               Contact Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>Bakgatla Solutions</h3>
+    <p>
+        Transforming businesses through innovative IT solutions,
+        automation and digital transformation.
+    </p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document
+        .getElementById('mobileMenu')
+        .style.display =
+        document.getElementById('mobileMenu').style.display === 'block'
+        ? 'none'
+        : 'block';
+}
+</script>
+
+</body>
+</html>
